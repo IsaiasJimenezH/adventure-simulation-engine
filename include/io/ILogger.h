@@ -5,8 +5,11 @@
 #ifndef PROYECTO02_ILOGGER_H
 #define PROYECTO02_ILOGGER_H
 
-
+#include<iostream>
 class ILogger {
+public:
+    virtual ~ILogger()=default;
+    virtual void log(const std::string&) = 0;
 };
 
 

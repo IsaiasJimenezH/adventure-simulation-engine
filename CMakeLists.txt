@@ -44,4 +44,7 @@ add_executable(Proyecto02 ${SOURCES}
         include/io/ReportWriter.h
         src/exceptions/GameException.cpp
         include/exceptions/GameException.h
-        src/io/FileLogger.cpp)
+        src/io/FileLogger.cpp
+        include/io/FileLogger.h
+        src/exceptions/FileException.cpp
+        include/exceptions/FileException.h)
