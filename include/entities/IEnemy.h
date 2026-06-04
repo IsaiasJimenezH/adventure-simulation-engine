@@ -6,7 +6,19 @@
 #define PROYECTO02_IENEMY_H
 
 
-class IEnemy {
+#include "entities/IEntity.h"
+
+class Character;
+
+class IEnemy : public IEntity {
+public:
+    virtual ~IEnemy() = default;
+
+    virtual int attackPower() const = 0;
+    virtual bool isDefeated() const = 0;
+
+    virtual void attack(Character& character) = 0;
+    virtual void receiveDamage(int amount) = 0;
 };
 
 
