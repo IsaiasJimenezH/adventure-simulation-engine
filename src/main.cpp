@@ -6,7 +6,7 @@
 int main() {
 
     try {
-        FileLogger logger("../data/logFile.txt");
+        FileLogger logger("../outputFiles/logFile.txt");
         logger.log("Hello World!");
     }catch (FileException& e) {
         std::cerr << e.what() << std::endl;

@@ -5,8 +5,11 @@
 #ifndef PROYECTO02_REPORTWRITER_H
 #define PROYECTO02_REPORTWRITER_H
 
+#include"entities/Character.h"
 
 class ReportWriter {
+public:
+    
 };
 
 
