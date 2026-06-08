@@ -20,12 +20,14 @@ int main() {
         const auto logger = std::make_unique<FileLogger>("../outputFiles/logFile.txt");
         HealEvent healEvent("22","Heal Room",*logger,50);
         HealEvent healEvent2("23","Heal Room 2",*logger,20);
-        TrapEvent trapEvent("24","Spiky Trap",*logger,26);
+        TrapEvent trapEvent("24","Spiky Trap",*logger,20);
         PuzzleEvent puzzleEvent("25","Door",*logger,"2");
         healEvent.execute(character);
         healEvent2.execute(character);
         puzzleEvent.execute(character);
         trapEvent.execute(character);
+        trapEvent.execute(character);
+        std::cout<<character.health()<<std::endl;
         std::cout<<character.health();
 
     }catch (FileException& e) {
