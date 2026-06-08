@@ -3,11 +3,18 @@
 //
 #include"io/FileLogger.h"
 #include<iostream>
+#include"entities/Character.h"
+#include"simulation/HealEvent.h"
+#include<memory>
 int main() {
 
     try {
-        FileLogger logger("../outputFiles/logFile.txt");
-        logger.log("Hello World!");
+        Character character("Isaac", 20,"1");
+        const auto logger = std::make_unique<FileLogger>("../outputFiles/logFile.txt");
+        HealEvent healEvent("22","Heal Room",*logger,50);
+        healEvent.execute(character);
+        std::cout<<character.health();
+
     }catch (FileException& e) {
         std::cerr << e.what() << std::endl;
     }

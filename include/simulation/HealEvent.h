@@ -8,17 +8,11 @@
 #include"IEvent.h"
 class HealEvent:public IEvent {
 private:
-    std::string roomIds;
     int healPoints;
-    bool completed;
-    std::string nameE;
     public:
-    HealEvent( std::string name, std::string roomId, int healPoints);
-    [[nodiscard]] std::string name() const override;
+    HealEvent(const std::string &roomIds, const std::string &name, ILogger& logger ,int healPoints);
      [[nodiscard]] std::string type() const override ;
-     [[nodiscard]] std::string roomId() const override;
-     [[nodiscard]] bool isCompleted()  const override ;
-    void execute(Character &character,  ILogger &logger) override;
+    void execute(Character &character) override;
 };
 
 

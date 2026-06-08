@@ -6,36 +6,25 @@
 
 #include "../../include/simulation/HealEvent.h"
 
-HealEvent::HealEvent(std::string name,std::string roomId, int healPoints):
-roomIds(std::move(roomId)), healPoints(healPoints),nameE(std::move(name)) {
-    completed=false;
-}
+HealEvent::HealEvent(const std::string &roomIds,const std::string &name,ILogger& logger,
+    const int healPoints):IEvent(roomIds,name,logger),healPoints(healPoints)
+ {
 
-std::string HealEvent::name() const {
-    return nameE;
 }
 
 std::string HealEvent::type() const {
     return "Heal Event";
 }
 
-std::string HealEvent::roomId() const {
-    return roomIds;
-}
-
-bool HealEvent::isCompleted() const {
-    return completed;
-}
-
-void HealEvent::execute(Character &character,  ILogger &logger) {
-    if (completed==true)return;
+void HealEvent::execute(Character &character) {
+    if (completed_==true)return;
     character.heal(healPoints);
-    logger.log("Character: "+character.name()+ "has completed: "+ nameE +
-        "and has been rewarded with "
-        + std::to_string(healPoints)+ " points");
+    logger_.log("-----Heal Event Completed-----");
+    logger_.log("Character: "+ character.name()+ " has completed " + name() +" in room "+ roomId_ +
+        " and has been rewarded with "
+        + std::to_string(healPoints)+ " health points.");
     
-    completed=true;
-
+    completed_=true;
 }
 
 

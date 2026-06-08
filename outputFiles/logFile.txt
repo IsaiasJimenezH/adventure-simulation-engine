@@ -1,1 +1,2 @@
-Hello World!
+-----Heal Event Completed-----
+Character: Isaac has completed Heal Room in room 22 and has been rewarded with 50 health points.
