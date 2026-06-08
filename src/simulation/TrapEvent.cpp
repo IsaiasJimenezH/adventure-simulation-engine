@@ -6,7 +6,7 @@
 
 #include "../../include/simulation/TrapEvent.h"
 
-TrapEvent::TrapEvent(const std::string& roomId, std::string name, const int damage,ILogger& logger):IEvent(roomId,std::move(name),logger),damage(damage) {
+TrapEvent::TrapEvent(const std::string& roomId, std::string name,ILogger& logger, int damage):IEvent(roomId,std::move(name),logger),damage(damage) {
     completed_=false;
 
 }
@@ -20,9 +20,10 @@ std::string TrapEvent::type() const {
 void TrapEvent::execute(Character &character) {
     if (completed_==true)return;
    character.receiveDamage(damage);
-    logger_.log("Character: "+character.name()+ "has completed: "+ nameE_ +
-        "and has received  "
-        + std::to_string(damage)+ "  damage points");
+    logger_.log("-----Trap Event Completed-----");
+    logger_.log("Character: "+character.name()+ " has completed: "+ nameE_ +" in room "+ roomId_ +
+        " and has received  "
+        + std::to_string(damage)+ "  damage points.");
 
     completed_=true;
 }

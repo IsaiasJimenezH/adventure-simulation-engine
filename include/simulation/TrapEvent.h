@@ -10,7 +10,7 @@ class TrapEvent:public IEvent {
     private:
     int damage;
 public:
-    TrapEvent(const std::string& roomId, std::string name, int damage,ILogger& logger);
+    TrapEvent(const std::string& roomId, std::string name,ILogger& logger, int damage);
     [[nodiscard]] std::string type() const override ;
     void execute(Character &character) override;
 

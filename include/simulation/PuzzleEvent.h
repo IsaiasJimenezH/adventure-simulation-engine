@@ -10,7 +10,7 @@ class PuzzleEvent :public IEvent{
 private:
     std::string requiredObjectId;
     public:
-    PuzzleEvent(const std::string &roomID, const std::string &nameE, std::string  requiredObjectId,ILogger& logger);
+    PuzzleEvent(const std::string &roomID, const std::string &nameE,ILogger& logger, std::string  requiredObjectId);
 
     [[nodiscard]] std::string type() const override ;
 
