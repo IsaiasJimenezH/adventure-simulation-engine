@@ -5,11 +5,16 @@
 #ifndef PROYECTO02_FILEEXCEPTION_H
 #define PROYECTO02_FILEEXCEPTION_H
 
-// #include<stdexcept>
-// class FileException :public std::runtime_error{
-// private:
-//     std::string message;
-// };
+#include<stdexcept>
+class FileException :public std::runtime_error{
+protected:
+    std::string message;
+public:
+    explicit FileException(const std::string& message);
+    const char * what () const noexcept override;
+
+
+};
 
 
 #endif //PROYECTO02_FILEEXCEPTION_H

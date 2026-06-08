@@ -5,9 +5,16 @@
 
 FileLogger::FileLogger(const std::string& path) {
     logFile.open(path);
-    if (!logFile.is_open()) {}
+    if (!logFile.is_open()) {
+        throw FileException("File couldnt be found");
+    }
 }
 
 void FileLogger::log(const std::string & mes) {
+if (!logFile.is_open()) {
+    throw FileException("File couldnt be opened");
+
+}
+    logFile << mes<<std::endl;
 
 }
