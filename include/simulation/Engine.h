@@ -5,6 +5,7 @@
 #ifndef PROYECTO02_ENGINE_H
 #define PROYECTO02_ENGINE_H
 
+#include"world/World.h"
 
 class Engine {
 };
