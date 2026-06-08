@@ -27,7 +27,7 @@ bool HealEvent::isCompleted() const {
     return completed;
 }
 
-void HealEvent::execute(Character &character, World &world, ILogger &logger) {
+void HealEvent::execute(Character &character,  ILogger &logger) {
     if (completed==true)return;
     character.heal(healPoints);
     logger.log("Character: "+character.name()+ "has completed: "+ nameE +

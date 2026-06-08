@@ -18,7 +18,7 @@ private:
      [[nodiscard]] std::string type() const override ;
      [[nodiscard]] std::string roomId() const override;
      [[nodiscard]] bool isCompleted()  const override ;
-    void execute(Character &character, World &world, ILogger &logger) override;
+    void execute(Character &character,  ILogger &logger) override;
 };
 
 

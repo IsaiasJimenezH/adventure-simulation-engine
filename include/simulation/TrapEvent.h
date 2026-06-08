@@ -9,11 +9,16 @@
 class TrapEvent:public IEvent {
     private:
     std::string roomID;
-    std::string name;
+    std::string nameE;
     int damage;
     bool completed;
 public:
     TrapEvent(std::string roomId, std::string name, int damage);
+    [[nodiscard]] std::string name() const override;
+    [[nodiscard]] std::string type() const override ;
+    [[nodiscard]] std::string roomId() const override;
+    [[nodiscard]] bool isCompleted()  const override ;
+    void execute(Character &character,  ILogger &logger) override;
 
 
 

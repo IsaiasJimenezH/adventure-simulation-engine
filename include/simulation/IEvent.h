@@ -11,13 +11,13 @@
 class IEvent {
 public:
     virtual ~IEvent() = default;
-    virtual std::string name() const = 0;
-    virtual std::string type() const = 0;
-    virtual std::string roomId() const = 0;
+    [[nodiscard]] virtual std::string name() const = 0;
+    [[nodiscard]] virtual std::string type() const = 0;
+    [[nodiscard]] virtual std::string roomId() const = 0;
 
-    virtual bool isCompleted() const = 0;
+    [[nodiscard]] virtual bool isCompleted() const = 0;
 
-    virtual void execute(Character& character, World& world, ILogger& logger) = 0;
+    virtual void execute(Character& character, ILogger& logger) = 0;
 
 };
 

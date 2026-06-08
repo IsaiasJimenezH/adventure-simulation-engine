@@ -20,22 +20,22 @@ private:
 public:
     Character(std::string name, int health, std::string startRoomId);
 
-    std::string name() const override;
-    std::string type() const override;
+    [[nodiscard]] std::string name() const override;
+    [[nodiscard]] std::string type() const override;
     bool isActive() const override;
 
-    int health() const;
-    bool isAlive() const;
+    [[nodiscard]] int health() const;
+    [[nodiscard]] bool isAlive() const;
 
     void receiveDamage(int amount);
     void heal(int amount);
 
     void moveTo(const std::string &roomId);
-    const std::string &currentRoomId() const;
+    [[nodiscard]] const std::string &currentRoomId() const;
 
     void addItem(const std::string &itemId);
-    bool hasItem(const std::string &itemId) const;
-    const std::vector<std::string> &inventory() const;
+    [[nodiscard]] bool hasItem(const std::string &itemId) const;
+    [[nodiscard]] const std::vector<std::string> &inventory() const;
 
 
 };
