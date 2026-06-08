@@ -7,11 +7,12 @@
 
 #include"io/ILogger.h"
 #include<fstream>
+#include"exceptions/FileException.h"
 class FileLogger :public ILogger{
 private:
     std::ofstream logFile;
     public:
-    FileLogger(std::string fileName);
+   explicit FileLogger(const std::string& path);
     void log(const std::string &) override;
 };
 
