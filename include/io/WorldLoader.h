@@ -5,9 +5,11 @@
 #ifndef PROYECTO02_WORLDLOADER_H
 #define PROYECTO02_WORLDLOADER_H
 
+#include "world/World.h"
+#include <string>
 
 class WorldLoader {
+public:
+    World loadWorld(const std::string& path);
 };
-
-
-#endif //PROYECTO02_WORLDLOADER_H
+#endif

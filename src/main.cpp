@@ -7,6 +7,7 @@
 #include"simulation/HealEvent.h"
 #include"simulation/TrapEvent.h"
 #include"simulation/PuzzleEvent.h"
+#include"app/Application.h"
 #include<memory>
 
 #include "entities/Item.h"
@@ -33,6 +34,9 @@ int main() {
     }catch (FileException& e) {
         std::cerr << e.what() << std::endl;
     }
+
+    Application app;
+    return app.run();
 
 
     return 0;

@@ -47,4 +47,4 @@ add_executable(Proyecto02 ${SOURCES}
         src/io/FileLogger.cpp
         include/io/FileLogger.h
         src/exceptions/FileException.cpp
-        include/exceptions/FileException.h)
+        include/exceptions/FileException.h "include/app/Application.h" "src/app/Application.cpp")

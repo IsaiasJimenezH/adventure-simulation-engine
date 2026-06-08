@@ -1,0 +1,8 @@
+ROOM;entrance;Entrance Hall;The entrance of the ancient temple
+ROOM;forest_chamber;Forest Chamber;A green chamber with old vines
+ROOM;sanctuary;Inner Sanctuary;The final room of the temple
+START;entrance
+EXIT;entrance;north;forest_chamber
+EXIT;forest_chamber;south;entrance
+EXIT;forest_chamber;east;sanctuary
+EXIT;sanctuary;west;forest_chamber
