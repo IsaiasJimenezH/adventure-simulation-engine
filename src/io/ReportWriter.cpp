@@ -14,7 +14,9 @@ void ReportWriter::writeReport(const Character &character, const Engine &engine)
     file << "========================================\n\n";
     file<<"Character name: "<<character.name()<<std::endl;
     file<<"Final HP: "<<character.health()<<std::endl;
+    file<<"Number of visited Rooms: "<<character.getVisitedRooms().size()<<std::endl;
     file<<"Last room visited: "<<character.currentRoomId()<<std::endl;
+
     
 
 }

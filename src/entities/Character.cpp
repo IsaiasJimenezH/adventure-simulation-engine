@@ -3,25 +3,26 @@
 //
 
 #include "../../include/entities/Character.h"
-
+#include"exceptions/GameException.h"
 #include <algorithm>
-#include <stdexcept>
+
 #include <utility>
 
-Character::Character(std::string name, int health, std::string startRoomId)
+Character::Character(std::string name, const int health, std::string startRoomId)
     : name_(std::move(name)),
       health_(health),
       currentRoomId_(std::move(startRoomId)) {
+    visitedRooms_.push_back(std::move(startRoomId));
     if (name_.empty()) {
-        throw std::invalid_argument("Character name cannot be empty.");
+        throw GameException("Character name cannot be empty.");
     }
 
     if (health_ <= 0) {
-        throw std::invalid_argument("Character health must be greater than zero.");
+        throw GameException("Character health must be greater than zero.");
     }
 
     if (currentRoomId_.empty()) {
-        throw std::invalid_argument("Start room id cannot be empty.");
+        throw GameException("Start room id cannot be empty.");
     }
 }
 
@@ -47,7 +48,7 @@ bool Character::isAlive() const {
 
 void Character::receiveDamage(int amount) {
     if (amount < 0) {
-        throw std::invalid_argument("Damage amount cannot be negative.");
+        throw  GameException("Damage amount cannot be negative.");
     }
 
     health_ -= amount;
@@ -59,7 +60,7 @@ void Character::receiveDamage(int amount) {
 
 void Character::heal(int amount) {
     if (amount < 0) {
-        throw std::invalid_argument("Heal amount cannot be negative.");
+        throw  GameException("Heal amount cannot be negative.");
     }
 
     health_ += amount;
@@ -71,10 +72,14 @@ void Character::heal(int amount) {
 
 void Character::moveTo(const std::string& roomId) {
     if (roomId.empty()) {
-        throw std::invalid_argument("Room id cannot be empty.");
+        throw  GameException("Room id cannot be empty.");
     }
 
     currentRoomId_ = roomId;
+    if (std::find(visitedRooms_.begin(), visitedRooms_.end(), roomId) == visitedRooms_.end()) {
+        visitedRooms_.push_back(roomId);
+    }
+
 }
 
 const std::string& Character::currentRoomId() const {
@@ -83,7 +88,7 @@ const std::string& Character::currentRoomId() const {
 
 void Character::addItem(const std::string& itemId) {
     if (itemId.empty()) {
-        throw std::invalid_argument("Item id cannot be empty.");
+        throw  GameException("Item id cannot be empty.");
     }
 
     if (!hasItem(itemId)) {
@@ -97,4 +102,8 @@ bool Character::hasItem(const std::string& itemId) const {
 
 const std::vector<std::string>& Character::inventory() const {
     return inventory_;
+}
+
+std::vector<std::string> Character::getVisitedRooms() const {
+    return visitedRooms_;
 }

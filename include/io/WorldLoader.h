@@ -7,7 +7,8 @@
 
 #include "world/World.h"
 #include <string>
-
+#include"exceptions/FileException.h"
+#include"exceptions/GameException.h"
 class WorldLoader {
 public:
     World loadWorld(const std::string& path);

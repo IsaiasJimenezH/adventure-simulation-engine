@@ -23,9 +23,11 @@ int main() {
         HealEvent healEvent2("23","Heal Room 2",*logger,20);
         TrapEvent trapEvent("24","Spiky Trap",*logger,20);
         PuzzleEvent puzzleEvent("25","Door",*logger,"2");
+        PuzzleEvent puzzleEvent2("26","Door 2",*logger,"1");
         healEvent.execute(character);
         healEvent2.execute(character);
         puzzleEvent.execute(character);
+        puzzleEvent2.execute(character);
         trapEvent.execute(character);
         trapEvent.execute(character);
         std::cout<<character.health()<<std::endl;

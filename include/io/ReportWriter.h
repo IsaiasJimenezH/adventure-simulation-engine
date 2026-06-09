@@ -10,7 +10,6 @@
 #include"simulation/Engine.h"
 #include"exceptions/FileException.h"
 #include<fstream>
-#include"exceptions/FileException.h"
 class ReportWriter {
 public:
     static void writeReport(const Character& character,const Engine& engine);

@@ -6,7 +6,8 @@
 #define PROYECTO02_ENGINE_H
 
 #include"world/World.h"
-
+#include"entities/Character.h"
+#include"io/ILogger.h"
 class Engine {
 };
 
