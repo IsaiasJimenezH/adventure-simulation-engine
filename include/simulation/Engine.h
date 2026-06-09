@@ -8,7 +8,22 @@
 #include"world/World.h"
 #include"entities/Character.h"
 #include"io/ILogger.h"
+#include"io/ReportWriter.h"
+#include"simulation/IEvent.h"
+#include<memory>
 class Engine {
+private:
+    World& world;
+    Character& character;
+    ILogger& logger;
+    std::vector<std::unique_ptr<IEvent>> events_;
+
+    public:
+    Engine(World& world, Character& character, ILogger& logger);
+    void addEvent(std::unique_ptr<IEvent> event);
+
+     void solveEventsPerRoom(const std::string& id) const;
+    void run() const;
 };
 
 

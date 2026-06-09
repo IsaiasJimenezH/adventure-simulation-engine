@@ -39,6 +39,8 @@ public:
     [[nodiscard]] const std::vector<std::string> &inventory() const;
 
     [[nodiscard]] std::vector<std::string> getVisitedRooms() const;
+    void setStartRoomId(const std::string &startRoomId);
+
 
 };
 

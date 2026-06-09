@@ -11,6 +11,6 @@
 #include"exceptions/GameException.h"
 class WorldLoader {
 public:
-    World loadWorld(const std::string& path);
+    static World loadWorld(const std::string& path);
 };
 #endif

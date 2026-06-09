@@ -10,8 +10,10 @@
 #include"simulation/Engine.h"
 #include"exceptions/FileException.h"
 #include<fstream>
+class Engine;
 class ReportWriter {
 public:
+    explicit ReportWriter()=default;
     static void writeReport(const Character& character,const Engine& engine);
 
     void writeCharacterInfo(std::ofstream& file, const Character& character);

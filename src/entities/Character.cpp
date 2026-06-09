@@ -107,3 +107,7 @@ const std::vector<std::string>& Character::inventory() const {
 std::vector<std::string> Character::getVisitedRooms() const {
     return visitedRooms_;
 }
+
+void Character::setStartRoomId(const std::string &startRoomId) {
+    currentRoomId_ = startRoomId;
+}
