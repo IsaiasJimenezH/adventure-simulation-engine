@@ -24,22 +24,47 @@ void Engine::addEvent(std::unique_ptr<IEvent> event) {
     events_.push_back(std::move(event));
 }
 
-void Engine::solveEventsPerRoom(const std::string& id) const {
+void Engine::solveEventsPerRoom(const std::string& id) {
     if (id.empty())
         throw GameException("Id can't be empty.");
-    if (world.roomExists(id)==false)
-        throw GameException("Room couldnt be found .");
-    for (auto &event: events_) {
-        if (event->roomId()==id && event->isCompleted()==false) {
-            logger.log("Executing event: " + event->name()+ " in room: "+ id
+    if (!world.roomExists(id))
+        throw GameException("Room couldn't be found.");
 
-            );
+    for (auto& event : events_) {
+        if (event->roomId() == id && !event->isCompleted()) {
+            logger.log("Executing event: " + event->name() + " in room: " + id);
+            event->execute(character);
+            if (event->isCompleted()) {
+                logger.log("Event Completed: " + event->name());
+            } else {
+                logger.log("Event Failed: " + event->name());
+            }
         }
     }
-
 }
+// void Engine::solveEventsPerRoom(const std::string& id)  {
+//
+//     if (id.empty())
+//         throw GameException("Id can't be empty.");
+//     if (world.roomExists(id)==false)
+//         throw GameException("Room couldnt be found .");
+//     for (auto &event: events_) {
+//         if (event->roomId()==id && event->isCompleted()==false) {
+//             logger.log("Executing event: " + event->name()+ " in room: "+ id
+//             );
+//             event->execute(character);
+//             if (event->isCompleted()==true) {
+//                 logger.log("Event Completed: " + event->name());
+//             }else {
+//                 logger.log("Event Failed: " + event->name());
+//             }
+//
+//         }
+//     }
+//
+// }
 
-void Engine::run() const {
+void Engine::run()  {
     try {
         logger.log("=====SIMULATION STARTED=====");
         const Room startRoom=world.startRoom();
@@ -47,8 +72,8 @@ void Engine::run() const {
         character.setStartRoomId(startRoom.id());
 
         logger.log("Starting Room ID: " + startRoom.id());
-
         startRoom.printRoom();
+        solveEventsPerRoom(startRoom.id());
 
     }catch (GameException &e) {
         throw GameException(e);

@@ -27,9 +27,9 @@ int main() {
         ReportWriter report;
         Engine engine(world,character,*logger);
         // HealEvent healEvent("22","Heal Room",*logger,50);
-
-        engine.run();
         engine.addEvent(std::make_unique<HealEvent> ("entrance","Heal Room",*logger,50));
+        engine.run();
+
 
     }catch (GameException &e) {
         std::cerr<<e.what();

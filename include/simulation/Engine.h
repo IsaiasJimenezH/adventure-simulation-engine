@@ -22,8 +22,8 @@ private:
     Engine(World& world, Character& character, ILogger& logger);
     void addEvent(std::unique_ptr<IEvent> event);
 
-     void solveEventsPerRoom(const std::string& id) const;
-    void run() const;
+     void solveEventsPerRoom(const std::string& id) ;
+    void run() ;
 };
 
 
