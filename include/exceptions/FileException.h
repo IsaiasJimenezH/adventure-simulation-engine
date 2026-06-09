@@ -6,6 +6,8 @@
 #define PROYECTO02_FILEEXCEPTION_H
 
 #include<stdexcept>
+#include <string>
+
 class FileException :public std::runtime_error{
 protected:
     std::string message;

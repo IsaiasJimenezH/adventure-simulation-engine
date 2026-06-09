@@ -8,34 +8,86 @@
 #include <vector>
 #include <stdexcept>
 
-static std::vector<std::string> split(const std::string& s, char d = ';') {
-    std::vector<std::string> r; std::stringstream ss(s); std::string item;
-    while (getline(ss, item, d)) r.push_back(item);
-    return r;
+namespace {
+    std::vector<std::string> split(const std::string& text, char delimiter = ';') {
+        std::vector<std::string> parts;
+        std::stringstream stream(text);
+        std::string item;
+
+        while (std::getline(stream, item, delimiter)) {
+            parts.push_back(item);
+        }
+
+        return parts;
+    }
+
+    void validateRoomExists(const World& world, const std::string& roomId, const std::string& context) {
+        if (!world.roomExists(roomId)) {
+            throw std::runtime_error("Referenced room does not exist. " + context);
+        }
+    }
 }
 
 World WorldLoader::loadWorld(const std::string& path) {
     std::ifstream file(path);
-    if (!file) throw std::runtime_error("Cannot open world file");
+
+    if (!file.is_open()) {
+        throw std::runtime_error("Cannot open world file: " + path);
+    }
 
     World world;
     std::string line;
+    int lineNumber = 0;
 
     while (getline(file, line)) {
-        if (line.empty()) continue;
-
-        auto p = split(line);
-
-        if (p[0] == "ROOM" && p.size() >= 4) {
-            world.addRoom(Room(p[1], p[2], p[3]));
+        lineNumber++;
+        if (line.empty()) {
+            continue;
         }
-        else if (p[0] == "START" && p.size() >= 2) {
-            world.setStartRoom(p[1]);
+        if (line.empty()) {
+            continue;
         }
-        else if (p[0] == "EXIT" && p.size() >= 4) {
-            Room* room = world.findRoomById(p[1]);
-            if (room) room->addExit(p[2], p[3]);
+
+        const auto parts = split(line);
+        const std::string context = "Line " + std::to_string(lineNumber) + ": " + line;
+
+        if (parts.empty()) {
+            continue;
+        }
+
+        if (parts[0] == "ROOM") {
+            if (parts.size() != 4) {
+                throw std::runtime_error("Invalid ROOM format. " + context);
+            }
+
+            world.addRoom(Room(parts[1], parts[2], parts[3]));
+        }
+        else if (parts[0] == "START") {
+            if (parts.size() != 2) {
+                throw std::runtime_error("Invalid START format. " + context);
+            }
+
+            world.setStartRoom(parts[1]);
+        }
+        else if (parts[0] == "EXIT") {
+            if (parts.size() != 4) {
+                throw std::runtime_error("Invalid EXIT format. " + context);
+            }
+
+            const std::string& sourceRoomId = parts[1];
+            const std::string& direction = parts[2];
+            const std::string& targetRoomId = parts[3];
+
+            validateRoomExists(world, sourceRoomId, context);
+            validateRoomExists(world, targetRoomId, context);
+
+            Room* room = world.findRoomById(sourceRoomId);
+            room->addExit(direction, targetRoomId);
+        }
+        else {
+            throw std::runtime_error("Unknown world instruction. " + context);
         }
     }
+    world.startRoom();
     return world;
 }
