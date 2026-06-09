@@ -3,7 +3,7 @@
 //
 
 #include "../../include/world/Room.h"
-
+#include<stdexcept>
 Room::Room(std::string id, std::string name, std::string description)
     : id_(std::move(id)),
       name_(std::move(name)),
