@@ -5,6 +5,7 @@
 #include "../../include/entities/Character.h"
 #include"exceptions/GameException.h"
 #include <algorithm>
+#include <iostream>
 
 #include <utility>
 
@@ -110,4 +111,20 @@ std::vector<std::string> Character::getVisitedRooms() const {
 
 void Character::setStartRoomId(const std::string &startRoomId) {
     currentRoomId_ = startRoomId;
+}
+
+std::string Character::getLastRoomId() const {
+    return visitedRooms_[visitedRooms_.size()-1];
+}
+
+std::string Character::getStartRoomId() const {
+    return visitedRooms_.front();
+}
+
+std::string Character::infoVisitedRooms() const {\
+    std::stringstream s;
+    for (const auto& roomIt : visitedRooms_) {
+        s<< " - "<<roomIt<<std::endl;;
+    }
+    return s.str();
 }

@@ -44,19 +44,7 @@ void Engine::solveEventsPerRoom(const std::string& id) const {
 }
 
 void Engine::run()  {
-    // try {
-    //     logger.log("=====SIMULATION STARTED=====");
-    //     const Room startRoom=world.startRoom();
-    //
-    //     character.setStartRoomId(startRoom.id());
-    //
-    //     logger.log("Starting Room ID: " + startRoom.id());
-    //     startRoom.printRoom();
-    //     solveEventsPerRoom(startRoom.id());
-    //
-    // }catch (GameException &e) {
-    //     throw GameException(e);
-    // }
+
     logger.log("[ENGINE] Simulation started.");
     logger.log("[ENGINE] Start room: " + world.startRoom().id());
 
@@ -66,14 +54,14 @@ void Engine::run()  {
     logger.log("[ENGINE] All events completed: " + std::string(allEventsAreSolved() ? "yes" : "no"));
 
 
+
+
 }
 
 void Engine::moveThroughRooms() {
-    // Start at the start room
     std::string currentId = world.startRoom().id();
-    character.moveTo(currentId);
+    character.moveTo(currentId);  // primera room
 
-    // Keep moving until all events are solved or character dies
     while (!allEventsAreSolved() && character.isAlive()) {
         const Room* room = world.findRoomById(currentId);
         if (!room) {
@@ -83,8 +71,6 @@ void Engine::moveThroughRooms() {
 
         logger.log("[MOVE] " + character.name() + " is in room: " + currentId);
         room->printRoom();
-
-        // Solve pending events in this room first
         solveEventsPerRoom(currentId);
 
         if (!character.isAlive()) {
@@ -93,20 +79,21 @@ void Engine::moveThroughRooms() {
             break;
         }
 
-        // Find next room to move to — first exit that still has pending events
-        // or any exit if none have pending events here
         std::string nextId = findNextRoom(currentId);
-
         if (nextId.empty()) {
             logger.log("[ENGINE] No more rooms to visit.");
             break;
         }
 
         currentId = nextId;
+        character.moveTo(currentId);  // ✅ moveTo cada vez que cambia de room
     }
-
-
 }
+
+
+
+
+
 
 bool Engine::allEventsAreSolved() const {
     for (auto& event : events_) {
@@ -130,7 +117,7 @@ std::string Engine::findNextRoom(const std::string& currentId) const {
     const Room* room = world.findRoomById(currentId);
     if (!room || room->exits().empty()) return "";
 
-    // First pass — look for an exit leading to a room with pending events
+
     for (const auto& [direction, targetId] : room->exits()) {
         if (roomHasPending(targetId)) {
             logger.log("[ENGINE] Moving towards pending events: " + direction + " -> " + targetId);
@@ -138,8 +125,8 @@ std::string Engine::findNextRoom(const std::string& currentId) const {
         }
     }
 
-    // Second pass — if no pending events anywhere, take the first exit
-    // (allows revisiting rooms freely)
+
+
     const auto& firstExit = room->exits().begin();
     if (firstExit != room->exits().end()) {
         logger.log("[ENGINE] No pending events found, taking exit: "
@@ -149,3 +136,32 @@ std::string Engine::findNextRoom(const std::string& currentId) const {
 
     return "";
 }
+
+int Engine::amountSolvedEvents() const {
+    int count = 0;
+    for (auto& event : events_) {
+        if (event->isCompleted())
+            count++;
+    }
+    return count;
+}
+
+int Engine::amountUnSolvedEvents() const {
+    int count = 0;
+    for (auto& event : events_) {
+        if (!event->isCompleted())
+            count++;
+    }
+    return count;
+}
+
+
+int Engine::getAmountofEvents() const {
+    int cont=0;
+    for (auto& event : events_) {
+        cont++;
+    }
+    return cont;
+}
+
+

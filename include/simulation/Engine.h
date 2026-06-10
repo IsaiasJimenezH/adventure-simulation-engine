@@ -28,6 +28,11 @@ private:
     bool allEventsAreSolved() const;
     bool roomHasPending(const std::string& id) const;
     [[nodiscard]] std::string findNextRoom(const std::string& currentId) const;
+    [[nodiscard]] int amountSolvedEvents() const;
+    [[nodiscard]] int amountUnSolvedEvents() const;
+
+    int getAmountofEvents() const;
+
 };
 
 

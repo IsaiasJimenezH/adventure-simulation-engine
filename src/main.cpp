@@ -65,7 +65,7 @@ int main() {
 
         // TrapEvent en forest_chamber — hace daño
         engine.addEvent(std::make_unique<TrapEvent>(
-            "forest_chamber", "Spike Trap", *logger, 100
+            "forest_chamber", "Spike Trap", *logger, 10
         ));
 
         // PuzzleEvent en forest_chamber — requiere un objeto

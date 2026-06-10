@@ -1,0 +1,28 @@
+========================================
+        FINAL ADVENTURE REPORT          
+========================================
+
+---------------------------------------------
+            CHARACTER REPORT            
+---------------------------------------------
+Character name: Isaac
+Final HP: 90
+Isaac has ended the simulation alive.
+---------------------------------------------
+            VISITED ROOMS            
+---------------------------------------------
+Number of visited Rooms: 4
+ - 
+ - entrance
+ - forest_chamber
+ - sanctuary
+
+Last room visited: sanctuary
+---------------------------------------------
+            EVENTS SUMMARY           
+---------------------------------------------
+Total events: 5
+Amount of solved events: 5
+Amount of unsolved events: 0
+Characters inventory: 
+ - golden_key

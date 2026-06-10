@@ -9,7 +9,7 @@
 
 #include <string>
 #include <vector>
-
+#include <sstream>
 class Character final : public IEntity {
 private:
     std::string name_;
@@ -40,6 +40,9 @@ public:
 
     [[nodiscard]] std::vector<std::string> getVisitedRooms() const;
     void setStartRoomId(const std::string &startRoomId);
+    [[nodiscard]] std::string getLastRoomId() const;
+    [[nodiscard]] std::string getStartRoomId() const;
+    std::string infoVisitedRooms() const;
 
 
 };
