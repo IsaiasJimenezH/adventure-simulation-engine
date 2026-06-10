@@ -6,36 +6,33 @@
             CHARACTER REPORT            
 ---------------------------------------------
 Character name: Isaac
-Final HP: 90
-Isaac has ended the simulation alive.
+Final HP: 0
+Isaac died during the simulation .
 ---------------------------------------------
             VISITED ROOMS            
 ---------------------------------------------
-Number of visited Rooms: 4
- - 
+Number of visited Rooms: 2
  - entrance
  - forest_chamber
- - sanctuary
 
-Last room visited: sanctuary
+Last room visited: forest_chamber
 ---------------------------------------------
             EVENTS SUMMARY           
 ---------------------------------------------
 Total events: 5
-Amount of solved events: 5
-Amount of unsolved events: 0
+Amount of solved events: 3
+Amount of unsolved events: 2
 Completed: 
 [Heal Event]    Healing Fountain    {entrance}
 [Trap Event]    Spike Trap    {forest_chamber}
 [Puzzle Event]    Ancient Lock    {forest_chamber}
-[Heal Event]    Sacred Spring    {sanctuary}
-[Trap Event]    Laser Grid    {sanctuary}
 
 Pending: 
-NONE
+[Heal Event]    Sacred Spring    {sanctuary}
+[Trap Event]    Laser Grid    {sanctuary}
 
 ---------------------------------------------
             RESULT            
 ---------------------------------------------
-Simulation completed: YES
-Character Survived: YES
+Simulation completed: NO
+Character Survived: NO

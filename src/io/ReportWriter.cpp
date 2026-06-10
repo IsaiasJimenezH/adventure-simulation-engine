@@ -43,6 +43,7 @@ void ReportWriter::writeReport(const Character &character, const Engine &engine)
     file<<"Pending: "<<std::endl;
     if (p.empty())
         file<<"NONE"<<std::endl;
+    else
     file<<p<<std::endl;
 
     file<<"---------------------------------------------"<<std::endl;

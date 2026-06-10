@@ -13,7 +13,7 @@ Character::Character(std::string name, const int health, std::string startRoomId
     : name_(std::move(name)),
       health_(health),
       currentRoomId_(std::move(startRoomId)) {
-    visitedRooms_.push_back(std::move(startRoomId));
+
     if (name_.empty()) {
         throw GameException("Character name cannot be empty.");
     }
@@ -25,6 +25,7 @@ Character::Character(std::string name, const int health, std::string startRoomId
     if (currentRoomId_.empty()) {
         throw GameException("Start room id cannot be empty.");
     }
+    visitedRooms_.push_back(currentRoomId_);
 }
 
 std::string Character::name() const {

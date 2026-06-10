@@ -181,8 +181,9 @@ std::string Engine::getUnSolvedEvents() const {
         if (!event->isCompleted()) {
             s<<"["<<event->type()<<"]"<<"    "<<event->name()<<"    "<<"{"<<event->roomId()<<"}"<<std::endl;
         }
-            return s.str();
+
     }
+    return s.str();
 }
 
 
