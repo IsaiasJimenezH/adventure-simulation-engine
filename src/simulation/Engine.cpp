@@ -164,4 +164,25 @@ int Engine::getAmountofEvents() const {
     return cont;
 }
 
+std::string Engine::getSolvedEvents() const {
+    std::stringstream s;
+
+    for (const auto& event : events_) {
+        if (event->isCompleted()) {
+            s<<"["<<event->type()<<"]"<<"    "<<event->name()<<"    "<<"{"<<event->roomId()<<"}"<<std::endl;
+        }
+    }
+    return s.str();
+}
+
+std::string Engine::getUnSolvedEvents() const {
+    std::stringstream s;
+    for (auto& event : events_) {
+        if (!event->isCompleted()) {
+            s<<"["<<event->type()<<"]"<<"    "<<event->name()<<"    "<<"{"<<event->roomId()<<"}"<<std::endl;
+        }
+            return s.str();
+    }
+}
+
 

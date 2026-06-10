@@ -4,7 +4,7 @@
 
 #ifndef PROYECTO02_ENGINE_H
 #define PROYECTO02_ENGINE_H
-
+#include<sstream>
 #include"world/World.h"
 #include"entities/Character.h"
 #include"io/ILogger.h"
@@ -32,6 +32,9 @@ private:
     [[nodiscard]] int amountUnSolvedEvents() const;
 
     int getAmountofEvents() const;
+    [[nodiscard]] std::string getSolvedEvents() const;
+    [[nodiscard]] std::string getUnSolvedEvents() const;
+
 
 };
 

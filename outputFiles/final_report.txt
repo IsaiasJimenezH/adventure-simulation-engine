@@ -24,5 +24,18 @@ Last room visited: sanctuary
 Total events: 5
 Amount of solved events: 5
 Amount of unsolved events: 0
-Characters inventory: 
- - golden_key
+Completed: 
+[Heal Event]    Healing Fountain    {entrance}
+[Trap Event]    Spike Trap    {forest_chamber}
+[Puzzle Event]    Ancient Lock    {forest_chamber}
+[Heal Event]    Sacred Spring    {sanctuary}
+[Trap Event]    Laser Grid    {sanctuary}
+
+Pending: 
+NONE
+
+---------------------------------------------
+            RESULT            
+---------------------------------------------
+Simulation completed: YES
+Character Survived: YES
