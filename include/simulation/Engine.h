@@ -22,8 +22,12 @@ private:
     Engine(World& world, Character& character, ILogger& logger);
     void addEvent(std::unique_ptr<IEvent> event);
 
-     void solveEventsPerRoom(const std::string& id) ;
+     void solveEventsPerRoom(const std::string& id) const;
     void run() ;
+    void moveThroughRooms();
+    bool allEventsAreSolved() const;
+    bool roomHasPending(const std::string& id) const;
+    [[nodiscard]] std::string findNextRoom(const std::string& currentId) const;
 };
 
 
