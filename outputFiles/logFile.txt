@@ -1,8 +1,0 @@
------Heal Event Completed-----
-Character: Isaac has completed Heal Room in room 22 and has been rewarded with 50 health points.
------Heal Event Completed-----
-Character: Isaac has completed Heal Room 2 in room 23 and has been rewarded with 20 health points.
------Puzzle Event-----
-Character: Isaac has failed to solve: Door in room 25, Missing item: #2
------Trap Event Completed-----
-Character: Isaac has completed: Spiky Trap in room 24 and has received  20  damage points.

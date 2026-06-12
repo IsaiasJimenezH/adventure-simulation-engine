@@ -3,6 +3,9 @@
 //
 
 #include "../../include/world/Room.h"
+
+#include <iostream>
+#include <ostream>
 #include<stdexcept>
 Room::Room(std::string id, std::string name, std::string description)
     : id_(std::move(id)),
@@ -49,4 +52,13 @@ std::string Room::getExit(const std::string& direction) const {
 
 const std::map<std::string, std::string>& Room::exits() const {
     return exits_;
+}
+
+void Room::printRoom() const {
+    std::cout<<"----Room Info----"<<std::endl;
+    std::cout<<"Id: "<<id_<<std::endl;
+    std::cout<<"Name: "<<name_<<std::endl;
+    std::cout<<"Description: "<<description_<<std::endl;
+
+
 }

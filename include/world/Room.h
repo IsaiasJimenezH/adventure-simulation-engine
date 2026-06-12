@@ -27,6 +27,8 @@ public:
     std::string getExit(const std::string& direction) const;
 
     const std::map<std::string, std::string>& exits() const;
+
+    void printRoom() const;
 };
 
 

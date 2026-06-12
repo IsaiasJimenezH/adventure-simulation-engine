@@ -23,7 +23,7 @@ namespace {
 
     void validateRoomExists(const World& world, const std::string& roomId, const std::string& context) {
         if (!world.roomExists(roomId)) {
-            throw std::runtime_error("Referenced room does not exist. " + context);
+            throw GameException("Referenced room does not exist. " + context);
         }
     }
 }
@@ -32,7 +32,7 @@ World WorldLoader::loadWorld(const std::string& path) {
     std::ifstream file(path);
 
     if (!file.is_open()) {
-        throw std::runtime_error("Cannot open world file: " + path);
+        throw FileException("Cannot open world file: " + path);
     }
 
     World world;
@@ -57,21 +57,21 @@ World WorldLoader::loadWorld(const std::string& path) {
 
         if (parts[0] == "ROOM") {
             if (parts.size() != 4) {
-                throw std::runtime_error("Invalid ROOM format. " + context);
+                throw GameException("Invalid ROOM format. " + context);
             }
 
             world.addRoom(Room(parts[1], parts[2], parts[3]));
         }
         else if (parts[0] == "START") {
             if (parts.size() != 2) {
-                throw std::runtime_error("Invalid START format. " + context);
+                throw GameException("Invalid START format. " + context);
             }
 
             world.setStartRoom(parts[1]);
         }
         else if (parts[0] == "EXIT") {
             if (parts.size() != 4) {
-                throw std::runtime_error("Invalid EXIT format. " + context);
+                throw GameException("Invalid EXIT format. " + context);
             }
 
             const std::string& sourceRoomId = parts[1];
@@ -85,7 +85,7 @@ World WorldLoader::loadWorld(const std::string& path) {
             room->addExit(direction, targetRoomId);
         }
         else {
-            throw std::runtime_error("Unknown world instruction. " + context);
+            throw GameException("Unknown world instruction. " + context);
         }
     }
     world.startRoom();

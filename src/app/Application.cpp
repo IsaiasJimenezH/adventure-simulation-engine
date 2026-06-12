@@ -16,8 +16,12 @@ int Application::run() {
             std::cout << "- " << exit.first << " -> " << exit.second << '\n';
         }
         return 0;
-    } catch (const std::exception &exception) {
-        std::cerr << "Application error: " << exception.what() << '\n';
+    } catch (const FileException &e) {
+        std::cerr << "Application error: " << e.what() << '\n';
+        return 1;
+    }
+    catch (const GameException &e) {
+        std::cerr << "Application error: " << e.what() << '\n';
         return 1;
     }
 }

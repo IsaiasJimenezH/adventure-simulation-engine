@@ -1,0 +1,38 @@
+========================================
+        FINAL ADVENTURE REPORT          
+========================================
+
+---------------------------------------------
+            CHARACTER REPORT            
+---------------------------------------------
+Character name: Isaac
+Final HP: 0
+Isaac died during the simulation .
+---------------------------------------------
+            VISITED ROOMS            
+---------------------------------------------
+Number of visited Rooms: 2
+ - entrance
+ - forest_chamber
+
+Last room visited: forest_chamber
+---------------------------------------------
+            EVENTS SUMMARY           
+---------------------------------------------
+Total events: 5
+Amount of solved events: 3
+Amount of unsolved events: 2
+Completed: 
+[Heal Event]    Healing Fountain    {entrance}
+[Trap Event]    Spike Trap    {forest_chamber}
+[Puzzle Event]    Ancient Lock    {forest_chamber}
+
+Pending: 
+[Heal Event]    Sacred Spring    {sanctuary}
+[Trap Event]    Laser Grid    {sanctuary}
+
+---------------------------------------------
+            RESULT            
+---------------------------------------------
+Simulation completed: NO
+Character Survived: NO

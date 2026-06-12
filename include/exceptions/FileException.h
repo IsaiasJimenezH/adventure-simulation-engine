@@ -8,12 +8,12 @@
 #include<stdexcept>
 #include <string>
 
-class FileException :public std::runtime_error{
+class FileException :public std::invalid_argument {
 protected:
     std::string message;
 public:
     explicit FileException(const std::string& message);
-    const char * what () const noexcept override;
+    [[nodiscard]] const char * what () const noexcept override;
 
 
 };

@@ -4,7 +4,7 @@
 
 #include "../../include/exceptions/FileException.h"
 
-FileException::FileException(const std::string& message):runtime_error(message), message(message) {
+FileException::FileException(const std::string& message):invalid_argument(message), message(message) {
 }
 
 const char * FileException::what() const noexcept {
