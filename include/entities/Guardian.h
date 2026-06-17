@@ -29,7 +29,7 @@ public:
     void attack(Character& character) override;
     void receiveDamage(int amount) override;
 
-    const std::string& roomId() const;
+    const std::string& roomId() const override;
 };
 
 

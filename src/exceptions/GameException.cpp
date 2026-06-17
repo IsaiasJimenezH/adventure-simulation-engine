@@ -3,9 +3,5 @@
 //
 
 #include "../../include/exceptions/GameException.h"
-GameException::GameException(const std::string& message):runtime_error(message), message(message) {
-}
 
-const char * GameException::what() const noexcept {
-    return message.c_str();
-}
+GameException::GameException(const std::string& message): std::runtime_error(message) {}

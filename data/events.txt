@@ -1,0 +1,5 @@
+HEAL;entrance;Healing Fountain;20
+TRAP;forest_chamber;Spike Trap;30
+PUZZLE;forest_chamber;Ancient Lock;ancient_key
+HEAL;sanctuary;Sacred Spring;40
+TRAP;sanctuary;Laser Grid;10

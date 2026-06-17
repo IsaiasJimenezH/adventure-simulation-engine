@@ -4,25 +4,35 @@
 
 #ifndef PROYECTO02_ENGINE_H
 #define PROYECTO02_ENGINE_H
-#include<sstream>
-#include"world/World.h"
-#include"entities/Character.h"
-#include"io/ILogger.h"
-#include"io/ReportWriter.h"
-#include"simulation/IEvent.h"
-#include<memory>
+#include <sstream>
+#include "world/World.h"
+#include "entities/Character.h"
+#include "io/ILogger.h"
+#include "io/ReportWriter.h"
+#include "entities/Item.h"
+#include "entities/IEnemy.h"
+#include "simulation/IEvent.h"
+#include <memory>
+
 class Engine {
 private:
     World& world;
     Character& character;
     ILogger& logger;
+    std::vector<Item> items_;
+    std::vector<std::unique_ptr<IEnemy>> enemies_;
     std::vector<std::unique_ptr<IEvent>> events_;
 
     public:
     Engine(World& world, Character& character, ILogger& logger);
     void addEvent(std::unique_ptr<IEvent> event);
+    void addItem(const Item& item);
+    void addEnemy(std::unique_ptr<IEnemy> enemy);
 
-     void solveEventsPerRoom(const std::string& id) const;
+
+    void processEnemiesInRoom(const std::string& roomId);
+    void collectItemsInRoom(const std::string& roomId);
+    void solveEventsPerRoom(const std::string& id) const;
     void run() ;
     void moveThroughRooms();
     bool allEventsAreSolved() const;
@@ -35,7 +45,8 @@ private:
     [[nodiscard]] std::string getSolvedEvents() const;
     [[nodiscard]] std::string getUnSolvedEvents() const;
 
-
+    [[nodiscard]] int amountDefeatedEnemies() const;
+    [[nodiscard]] std::string getDefeatedEnemies() const;
 };
 
 

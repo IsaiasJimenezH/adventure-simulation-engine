@@ -5,13 +5,12 @@
 #ifndef PROYECTO02_GAMEEXCEPTION_H
 #define PROYECTO02_GAMEEXCEPTION_H
 
-#include<stdexcept>
-class GameException:public std::runtime_error {
-protected:
-    std::string message;
+#include <stdexcept>
+#include <string>
+
+class GameException : public std::runtime_error {
 public:
     explicit GameException(const std::string& message);
-    const char * what () const noexcept override;
 };
 
 

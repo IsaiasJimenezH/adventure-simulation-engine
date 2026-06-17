@@ -1,0 +1,55 @@
+Item <Ancient Key> registered. | type: KEY | room ID: forest_chamber
+Item <Healing Potion> registered. | type: POTION | room ID: entrance
+Item <Sun Relic> registered. | type: RELIC | room ID: sanctuary
+Item <Old Map> registered. | type: CLUE | room ID: entrance
+Enemy <Cave Bat> registered. | type: CaveBat | room ID: forest_chamber | attack power: 5
+Enemy <Temple Guardian> registered. | type: Guardian | room ID: sanctuary | attack power: 10
+Enemy <Dark Warlord> registered. | type: FinalBoss | room ID: sanctuary | attack power: 20
+Event <Healing Fountain> registered. | type: Heal Event | room ID: entrance
+Event <Spike Trap> registered. | type: Trap Event | room ID: forest_chamber
+Event <Ancient Lock> registered. | type: Puzzle Event | room ID: forest_chamber
+Event <Sacred Spring> registered. | type: Heal Event | room ID: sanctuary
+Event <Laser Grid> registered. | type: Trap Event | room ID: sanctuary
+[ENGINE] Simulation started.
+[ENGINE] Start room: entrance
+[MOVE] Isaac is in room: entrance
+[ITEM] Isaac collected item: Healing Potion | id: healing_potion | type: POTION | room ID: entrance
+[ITEM] Isaac collected item: Old Map | id: old_map | type: CLUE | room ID: entrance
+Executing event: Healing Fountain in room: entrance
+-----Heal Event Completed-----
+Character: Isaac has completed Healing Fountain in room entrance and has been rewarded with 20 health points.
+Event Completed: Healing Fountain
+[ENGINE] Moving towards pending events: north -> forest_chamber
+[MOVE] Isaac is in room: forest_chamber
+[ITEM] Isaac collected item: Ancient Key | id: ancient_key | type: KEY | room ID: forest_chamber
+[ENEMY] Cave Bat attacks Isaac | damage: 5
+[ENEMY] Isaac HP after attack: 95
+[ENEMY] Cave Bat was defeated.
+Executing event: Spike Trap in room: forest_chamber
+-----Trap Event Completed-----
+Character: Isaac has completed: Spike Trap in room forest_chamber and has received  30  damage points.
+Event Completed: Spike Trap
+Executing event: Ancient Lock in room: forest_chamber
+-----Puzzle Event-----
+Character: Isaac has solved: Ancient Lock in room forest_chamber, using item: #ancient_key
+Event Completed: Ancient Lock
+[ENGINE] Moving towards pending events: east -> sanctuary
+[MOVE] Isaac is in room: sanctuary
+[ITEM] Isaac collected item: Sun Relic | id: sun_relic | type: RELIC | room ID: sanctuary
+[ENEMY] Temple Guardian attacks Isaac | damage: 10
+[ENEMY] Isaac HP after attack: 55
+[ENEMY] Temple Guardian was defeated.
+[ENEMY] Dark Warlord attacks Isaac | damage: 20
+[ENEMY] Isaac HP after attack: 35
+[ENEMY] Dark Warlord was defeated.
+Executing event: Sacred Spring in room: sanctuary
+-----Heal Event Completed-----
+Character: Isaac has completed Sacred Spring in room sanctuary and has been rewarded with 40 health points.
+Event Completed: Sacred Spring
+Executing event: Laser Grid in room: sanctuary
+-----Trap Event Completed-----
+Character: Isaac has completed: Laser Grid in room sanctuary and has received  10  damage points.
+Event Completed: Laser Grid
+[ENGINE] All events completed. Stopping simulation.
+[ENGINE] Simulation complete.
+[ENGINE] All events completed: yes

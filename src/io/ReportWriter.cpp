@@ -2,71 +2,116 @@
 // Created by Isaías Jiménez Herrera on 25/5/26.
 //
 
-#include "../../include/io/ReportWriter.h"
+#include "io/ReportWriter.h"
 
-void ReportWriter::writeReport(const Character &character, const Engine &engine) {
-    std::string p;
+#include "simulation/Engine.h"
+
+void ReportWriter::writeReport(const Character& character, const Engine& engine) {
     std::ofstream file("../outputFiles/final_report.txt");
+
     if (!file.is_open()) {
-        throw FileException("File couldnt be opened.");
+        throw FileException("Final report file could not be opened.");
     }
+
     file << "========================================\n";
     file << "        FINAL ADVENTURE REPORT          \n";
     file << "========================================\n\n";
-    file<<"---------------------------------------------"<<std::endl;
-    file<<"            CHARACTER REPORT            "<<std::endl;
-    file<<"---------------------------------------------"<<std::endl;
-    file<<"Character name: "<<character.name()<<std::endl;
-    file<<"Final HP: "<<character.health()<<std::endl;
-    if (character.isAlive()==true)
-        file<<character.name()<<" has ended the simulation alive."<<std::endl;
-    else
-        file<<character.name()<<" died during the simulation ."<<std::endl;
 
-    file<<"---------------------------------------------"<<std::endl;
-    file<<"            VISITED ROOMS            "<<std::endl;
-    file<<"---------------------------------------------"<<std::endl;
-    file<<"Number of visited Rooms: "<<character.getVisitedRooms().size()<<std::endl;
-    file<<character.infoVisitedRooms()<<std::endl;
-    file<<"Last room visited: "<<character.getLastRoomId()<<std::endl;
+    writeCharacterInfo(file, character);
+    writeVisitedRooms(file, character);
+    writeInventory(file, character);
+    writeCompletedEvents(file, engine);
+    writeEnemySummary(file, engine);
+    writeResult(file, character, engine);
+}
 
-    file<<"---------------------------------------------"<<std::endl;
-    file<<"            EVENTS SUMMARY           "<<std::endl;
-    file<<"---------------------------------------------"<<std::endl;
-    file<<"Total events: "<<engine.getAmountofEvents()<<std::endl;
-    file<<"Amount of solved events: "<<engine.amountSolvedEvents()<<std::endl;
-    file<<"Amount of unsolved events: "<<engine.amountUnSolvedEvents()<<std::endl;
+void ReportWriter::writeCharacterInfo(std::ofstream& file, const Character& character) {
+    file << "---------------------------------------------\n";
+    file << "            CHARACTER REPORT                 \n";
+    file << "---------------------------------------------\n";
+    file << "Character name: " << character.name() << '\n';
+    file << "Final HP: " << character.health() << '\n';
 
-    file<<"Completed: "<<std::endl;
-    file<<engine.getSolvedEvents()<<std::endl;
-    p=engine.getUnSolvedEvents();
-    file<<"Pending: "<<std::endl;
-    if (p.empty())
-        file<<"NONE"<<std::endl;
-    else
-    file<<p<<std::endl;
+    if (character.isAlive()) {
+        file << character.name() << " ended the simulation alive.\n";
+    } else {
+        file << character.name() << " died during the simulation.\n";
+    }
 
-    file<<"---------------------------------------------"<<std::endl;
-    file<<"            RESULT            "<<std::endl;
-    file<<"---------------------------------------------"<<std::endl;
+    file << '\n';
+}
 
-    if (engine.allEventsAreSolved())
-        file<<"Simulation completed: "<<"YES"<<std::endl;
-    else
-    file<<"Simulation completed: "<<"NO"<<std::endl;
-    if (character.isAlive())
-        file<<"Character Survived: "<<"YES"<<std::endl;
-    else
-    file<<"Character Survived: "<<"NO"<<std::endl;
+void ReportWriter::writeVisitedRooms(std::ofstream& file, const Character& character) {
+    file << "---------------------------------------------\n";
+    file << "            VISITED ROOMS                    \n";
+    file << "---------------------------------------------\n";
+    file << "Number of visited rooms: " << character.getVisitedRooms().size() << '\n';
+    file << character.infoVisitedRooms();
+    file << "Last room visited: " << character.getLastRoomId() << "\n\n";
+}
 
+void ReportWriter::writeInventory(std::ofstream& file, const Character& character) {
+    file << "---------------------------------------------\n";
+    file << "            INVENTORY REPORT                 \n";
+    file << "---------------------------------------------\n";
 
-    // std::vector<std::string> tools=character.inventory();
-    // file<<"Characters inventory: "<<std::endl;
-    // for (const auto& tool : tools) {
-    //     file<<" - "<<tool<<std::endl;
-    // }
+    if (character.inventory().empty()) {
+        file << "Inventory is empty.\n";
+    } else {
+        file << "Collected items:\n";
+        for (const auto& itemId : character.inventory()) {
+            file << " - " << itemId << '\n';
+        }
+    }
 
+    file << '\n';
+}
 
-    //arreglar visited rooms crear vector y eliminar la primera posicion
+void ReportWriter::writeCompletedEvents(std::ofstream& file, const Engine& engine) {
+    const std::string pendingEvents = engine.getUnSolvedEvents();
 
+    file << "---------------------------------------------\n";
+    file << "            EVENTS SUMMARY                   \n";
+    file << "---------------------------------------------\n";
+    file << "Total events: " << engine.getAmountofEvents() << '\n';
+    file << "Amount of solved events: " << engine.amountSolvedEvents() << '\n';
+    file << "Amount of unsolved events: " << engine.amountUnSolvedEvents() << "\n\n";
+
+    file << "Completed:\n";
+    file << engine.getSolvedEvents();
+
+    file << "\nPending:\n";
+    if (pendingEvents.empty()) {
+        file << "NONE\n";
+    } else {
+        file << pendingEvents;
+    }
+
+    file << '\n';
+}
+
+void ReportWriter::writeEnemySummary(std::ofstream& file, const Engine& engine) {
+    const std::string defeatedEnemies = engine.getDefeatedEnemies();
+
+    file << "---------------------------------------------\n";
+    file << "            ENEMY SUMMARY                    \n";
+    file << "---------------------------------------------\n";
+    file << "Defeated enemies: " << engine.amountDefeatedEnemies() << '\n';
+
+    if (defeatedEnemies.empty()) {
+        file << "NONE\n";
+    } else {
+        file << defeatedEnemies;
+    }
+
+    file << '\n';
+}
+
+void ReportWriter::writeResult(std::ofstream& file, const Character& character, const Engine& engine) {
+    file << "---------------------------------------------\n";
+    file << "            RESULT                           \n";
+    file << "---------------------------------------------\n";
+    file << "Simulation completed: " << (engine.allEventsAreSolved() ? "YES" : "NO") << '\n';
+    file << "Character survived: " << (character.isAlive() ? "YES" : "NO") << '\n';
+    file << "Final result: " << ((engine.allEventsAreSolved() && character.isAlive()) ? "SUCCESS" : "FAILED") << '\n';
 }

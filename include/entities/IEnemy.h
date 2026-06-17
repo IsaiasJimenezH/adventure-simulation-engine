@@ -16,6 +16,7 @@ public:
 
     virtual int attackPower() const = 0;
     virtual bool isDefeated() const = 0;
+    virtual const std::string& roomId() const = 0;
 
     virtual void attack(Character& character) = 0;
     virtual void receiveDamage(int amount) = 0;

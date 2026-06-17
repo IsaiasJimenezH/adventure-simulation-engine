@@ -24,6 +24,74 @@ void Engine::addEvent(std::unique_ptr<IEvent> event) {
     events_.push_back(std::move(event));
 }
 
+void Engine::addItem(const Item& item) {
+    logger.log("Item <" + item.name() + "> registered."
+        + " | type: " + item.type()
+        + " | room ID: " + item.roomId()
+    );
+
+    items_.push_back(item);
+}
+
+void Engine::addEnemy(std::unique_ptr<IEnemy> enemy) {
+    if (enemy == nullptr) {
+        throw GameException("Enemy cannot be null.");
+    }
+
+    logger.log("Enemy <" + enemy->name() + "> registered."
+        + " | type: " + enemy->type()
+        + " | room ID: " + enemy->roomId()
+        + " | attack power: " + std::to_string(enemy->attackPower())
+    );
+
+    enemies_.push_back(std::move(enemy));
+}
+
+void Engine::processEnemiesInRoom(const std::string& roomId) {
+    if (roomId.empty()) {
+        throw GameException("Room id cannot be empty when processing enemies.");
+    }
+
+    for (const auto& enemy : enemies_) {
+        if (enemy->roomId() == roomId && enemy->isActive()) {
+            logger.log("[ENEMY] " + enemy->name()
+                + " attacks " + character.name()
+                + " | damage: " + std::to_string(enemy->attackPower())
+            );
+
+            enemy->attack(character);
+
+            logger.log("[ENEMY] " + character.name()
+                + " HP after attack: " + std::to_string(character.health())
+            );
+
+            enemy->receiveDamage(999);
+
+            logger.log("[ENEMY] " + enemy->name() + " was defeated.");
+        }
+    }
+}
+
+void Engine::collectItemsInRoom(const std::string& roomId) {
+    if (roomId.empty()) {
+        throw GameException("Room id cannot be empty when collecting items.");
+    }
+
+    for (auto& item : items_) {
+        if (item.roomId() == roomId && !item.isCollected()) {
+            character.addItem(item.id());
+            item.collect();
+
+            logger.log("[ITEM] " + character.name()
+                + " collected item: " + item.name()
+                + " | id: " + item.id()
+                + " | type: " + item.type()
+                + " | room ID: " + roomId
+            );
+        }
+    }
+}
+
 void Engine::solveEventsPerRoom(const std::string& id) const {
     if (id.empty())
         throw GameException("Id can't be empty.");
@@ -71,11 +139,19 @@ void Engine::moveThroughRooms() {
 
         logger.log("[MOVE] " + character.name() + " is in room: " + currentId);
         room->printRoom();
-        solveEventsPerRoom(currentId);
+        collectItemsInRoom(currentId);
+        processEnemiesInRoom(currentId);
 
         if (!character.isAlive()) {
-            logger.log("[ENGINE] " + character.name() + " has died. Stopping.");
+            logger.log("[ENGINE] " + character.name() + " has died after an enemy attack. Stopping simulation.");
             std::cout << "[!] " << character.name() << " has died. Game over.\n";
+            break;
+        }
+
+        solveEventsPerRoom(currentId);
+
+        if (allEventsAreSolved()) {
+            logger.log("[ENGINE] All events completed. Stopping simulation.");
             break;
         }
 
@@ -89,10 +165,6 @@ void Engine::moveThroughRooms() {
         character.moveTo(currentId);  // ✅ moveTo cada vez que cambia de room
     }
 }
-
-
-
-
 
 
 bool Engine::allEventsAreSolved() const {
@@ -186,4 +258,29 @@ std::string Engine::getUnSolvedEvents() const {
     return s.str();
 }
 
+int Engine::amountDefeatedEnemies() const {
+    int count = 0;
 
+    for (const auto& enemy : enemies_) {
+        if (enemy->isDefeated()) {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+std::string Engine::getDefeatedEnemies() const {
+    std::stringstream stream;
+
+    for (const auto& enemy : enemies_) {
+        if (enemy->isDefeated()) {
+            stream << " - " << enemy->name()
+                   << " [" << enemy->type() << "]"
+                   << " in room " << enemy->roomId()
+                   << '\n';
+        }
+    }
+
+    return stream.str();
+}

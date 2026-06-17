@@ -1,4 +1,4 @@
- ITEM;ancient_key;Ancient Key;KEY;forest_chamber
- ITEM;healing_potion;Healing Potion;POTION;entrance
- ITEM;sun_relic;Sun Relic;RELIC;sanctuary
- ITEM;old_map;Old Map;CLUE;entrance
+ITEM;ancient_key;Ancient Key;KEY;forest_chamber
+ITEM;healing_potion;Healing Potion;POTION;entrance
+ITEM;sun_relic;Sun Relic;RELIC;sanctuary
+ITEM;old_map;Old Map;CLUE;entrance

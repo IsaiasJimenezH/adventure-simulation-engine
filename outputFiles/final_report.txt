@@ -3,36 +3,58 @@
 ========================================
 
 ---------------------------------------------
-            CHARACTER REPORT            
+            CHARACTER REPORT                 
 ---------------------------------------------
 Character name: Isaac
-Final HP: 0
-Isaac died during the simulation .
+Final HP: 65
+Isaac ended the simulation alive.
+
 ---------------------------------------------
-            VISITED ROOMS            
+            VISITED ROOMS                    
 ---------------------------------------------
-Number of visited Rooms: 2
+Number of visited rooms: 3
  - entrance
  - forest_chamber
+ - sanctuary
+Last room visited: sanctuary
 
-Last room visited: forest_chamber
 ---------------------------------------------
-            EVENTS SUMMARY           
+            INVENTORY REPORT                 
+---------------------------------------------
+Collected items:
+ - healing_potion
+ - old_map
+ - ancient_key
+ - sun_relic
+
+---------------------------------------------
+            EVENTS SUMMARY                   
 ---------------------------------------------
 Total events: 5
-Amount of solved events: 3
-Amount of unsolved events: 2
-Completed: 
+Amount of solved events: 5
+Amount of unsolved events: 0
+
+Completed:
 [Heal Event]    Healing Fountain    {entrance}
 [Trap Event]    Spike Trap    {forest_chamber}
 [Puzzle Event]    Ancient Lock    {forest_chamber}
-
-Pending: 
 [Heal Event]    Sacred Spring    {sanctuary}
 [Trap Event]    Laser Grid    {sanctuary}
 
+Pending:
+NONE
+
 ---------------------------------------------
-            RESULT            
+            ENEMY SUMMARY                    
 ---------------------------------------------
-Simulation completed: NO
-Character Survived: NO
+Defeated enemies: 3
+ - Cave Bat [CaveBat] in room forest_chamber
+ - Temple Guardian [Guardian] in room sanctuary
+ - Dark Warlord [FinalBoss] in room sanctuary
+
+---------------------------------------------
+            RESULT                           
+---------------------------------------------
+Simulation completed: YES
+Character survived: YES
+Final result: SUCCESS

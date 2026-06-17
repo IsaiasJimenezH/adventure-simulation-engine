@@ -1,0 +1,1 @@
+CHARACTER;Isaac;100;entrance
