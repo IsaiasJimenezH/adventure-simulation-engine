@@ -1,5 +1,7 @@
 # Adventure Simulation Engine
 
+Versión de portafolio de un proyecto académico en equipo.
+
 Motor de simulación de aventuras desarrollado en C++20. Carga un mundo desde archivos de texto, administra un personaje y su inventario, procesa eventos y combates, y genera un reporte final de la aventura.
 
 ## Funcionalidades
