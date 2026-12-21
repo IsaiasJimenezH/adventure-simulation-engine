@@ -263,3 +263,6 @@ FodyWeavers.xsd
 ### Project generated output files ###
 output/*.txt
 !output/.gitkeep
+
+# Generated simulation output
+outputFiles/*.txt
